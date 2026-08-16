@@ -207,7 +207,7 @@ h_values = logspace(-2, 0.5, 20);
 max_err_euler = zeros(1, length(h_values));
 max_err_imp   = zeros(1, length(h_values));
 
-% Reference Benchmark (ode45 with tight tolerances)
+
 options = odeset('RelTol', 1e-8, 'AbsTol', 1e-10);
 [~, y_ref] = ode45(@(t, y) cancer_ode(t, y, l, d_low, mu, h_treat, D1_test, D2_test, K1, K2), [0 100], y0_low, options);
 R_ref_final = y_ref(end, 4);
@@ -296,13 +296,13 @@ for i = 1:(N_bench - 1)
 end
 time_imp = toc;
 
-% --- 3. ode45 Benchmark ---
+% 3. ode45 Benchmark 
 tic;
 opts_45 = odeset('RelTol', 1e-6, 'AbsTol', 1e-8);
 [t_45, y_45] = ode45(@(t, y) cancer_ode(t, y, l, d_low, mu, h_treat, 150, 0, K1, K2), [0 t_end], y0_low, opts_45);
 time_ode45 = toc;
 
-% --- 4. ode15s Benchmark ---
+%  4. ode15s Benchmark 
 tic;
 opts_15s = odeset('RelTol', 1e-6, 'AbsTol', 1e-8);
 [t_15s, y_15s] = ode15s(@(t, y) cancer_ode(t, y, l, d_low, mu, h_treat, 150, 0, K1, K2), [0 t_end], y0_low, opts_15s);
